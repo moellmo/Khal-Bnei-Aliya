@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import {
   parseKbaSchedulePdf,
@@ -71,10 +70,6 @@ export default async function DaveningTimesPage() {
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-slate-900">
       <section className="mx-auto max-w-6xl px-6 py-8">
-        <Link href="/" className="text-sm font-semibold text-[#8b6b2e]">
-          ← Back Home
-        </Link>
-
         <div className="mt-8 rounded-[2rem] border border-[#e3d9c7] bg-white p-8 shadow-sm">
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#8b6b2e]">
             Davening Times

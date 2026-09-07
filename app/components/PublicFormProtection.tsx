@@ -38,6 +38,7 @@ export default function PublicFormProtection({
       sitekey: siteKey,
       action: id,
       theme: "light",
+      size: "flexible",
     });
   }, [id, siteKey]);
 
@@ -51,7 +52,7 @@ export default function PublicFormProtection({
         id={`cloudflare-turnstile-${id}`}
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         strategy="afterInteractive"
-        onLoad={renderWidget}
+        onReady={renderWidget}
       />
       {siteKey ? (
         <div ref={containerRef} aria-label="Security verification" />

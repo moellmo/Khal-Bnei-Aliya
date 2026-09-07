@@ -18,13 +18,6 @@ export default async function MembershipPage({
     return (
       <main className="min-h-screen bg-[#f7f3ea] px-5 py-10 text-slate-900">
         <div className="mx-auto max-w-2xl">
-          <Link
-            href="/"
-            className="text-sm font-bold text-[#8b6b2e] hover:underline"
-          >
-            ← Back to Main Site
-          </Link>
-
           <div className="mt-8 rounded-[2rem] border border-green-200 bg-white p-8 text-center shadow-sm sm:p-10">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-green-800">
               ✓
@@ -61,13 +54,6 @@ export default async function MembershipPage({
     <main className="min-h-screen bg-[#f7f3ea] px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="text-sm font-bold text-[#8b6b2e] hover:underline"
-          >
-            ← Back to Main Site
-          </Link>
-
           <Link
             href="/login"
             className="text-sm font-bold text-[#8b6b2e] hover:underline"

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import DonationForm from "./DonationForm";
 
 type DonatePageProps = {
@@ -18,13 +17,6 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-slate-900">
       <section className="mx-auto max-w-5xl px-5 py-8 sm:px-6">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-[#8b6b2e] hover:underline"
-        >
-          ← Back Home
-        </Link>
-
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
           <div className="rounded-[2rem] bg-[#1d2940] p-7 text-white shadow-sm sm:p-8">
             <img

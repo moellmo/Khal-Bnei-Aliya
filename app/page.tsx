@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabaseServer";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
-import { signOut } from "./member/actions";
 import { submitHallReservationRequest } from "./hall-request/actions";
+import HallSubmitButton from "@/app/components/HallSubmitButton";
 import PublicFormProtection from "@/app/components/PublicFormProtection";
 
 export const dynamic = "force-dynamic";
 
-const logoUrl = "/kba-logo.png";
 
 type WeeklyPdf = {
   id: string;
@@ -150,7 +149,6 @@ export default async function Home({ searchParams }: HomePageProps) {
   } = await authSupabase.auth.getUser();
 
   let portalRole: "member" | "admin" | null = null;
-  let memberAccountLinked = false;
 
   if (user) {
     const { data: member } = await supabaseAdmin
@@ -160,7 +158,6 @@ export default async function Home({ searchParams }: HomePageProps) {
       .maybeSingle();
 
     if (member) {
-      memberAccountLinked = true;
       portalRole =
         member.portal_role === "admin"
           ? "admin"
@@ -249,178 +246,6 @@ export default async function Home({ searchParams }: HomePageProps) {
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-slate-900">
       <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 md:px-8 lg:px-10">
-        <header className="flex items-center justify-between gap-4 border-b border-[#ddd4c2] pb-4 lg:pb-6">
-          <Link
-            href="/"
-            className="flex min-w-0 items-center gap-2 sm:gap-4 lg:max-w-none"
-          >
-            <img
-              src={logoUrl}
-              alt="Khal Bnei Aliya logo"
-              className="h-12 w-auto shrink-0 rounded-lg bg-white p-1.5 shadow-sm sm:h-20 sm:rounded-xl sm:p-2 lg:h-16"
-            />
-
-            <div className="min-w-0">
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#8b6b2e] sm:text-xs sm:tracking-[0.35em]">
-                Khal Bnei Aliya
-              </p>
-
-              <h1 className="mt-0.5 whitespace-nowrap text-base font-black tracking-tight sm:mt-1 sm:text-2xl md:text-3xl lg:text-2xl">
-                קהל בני עליה
-              </h1>
-            </div>
-          </Link>
-
-          <div className="flex shrink-0 items-center justify-end gap-2">
-          {!isLoggedIn ? (
-            <Link
-              href="/login"
-              className="rounded-full border border-[#cbbd9d] bg-white px-3 py-2 text-xs font-bold transition hover:bg-[#f2eadc] md:hidden"
-            >
-              Log In
-            </Link>
-          ) : null}
-
-          <details className="relative md:hidden">
-            <summary className="cursor-pointer list-none rounded-full bg-[#1d2940] px-4 py-2.5 text-sm font-bold text-white">
-              Menu
-            </summary>
-            <div className="absolute right-0 z-20 mt-3 grid w-56 gap-2 rounded-2xl border border-[#e3d9c7] bg-white p-3 text-sm font-bold shadow-xl">
-              <Link href="/davening-times" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                Davening Times
-              </Link>
-              <Link href="/kiddush" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                Sponsor Kiddush
-              </Link>
-              <Link href="/membership" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                Membership
-              </Link>
-              <Link href="/donate" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                Donate
-              </Link>
-              {!isLoggedIn ? (
-                <Link href="/login" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                  Log In
-                </Link>
-              ) : (
-                <>
-                  {memberAccountLinked && !isAdmin && (
-                    <Link href="/member/dashboard" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                      Member Dashboard
-                    </Link>
-                  )}
-                  {isAdmin && (
-                    <>
-                      <Link href="/admin" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                        Admin Dashboard
-                      </Link>
-                      <Link href="/admin/accounting" className="rounded-xl px-3 py-2 hover:bg-[#fbf8f2]">
-                        Accounting Dashboard
-                      </Link>
-                    </>
-                  )}
-                  <form action={signOut}>
-                    <PublicFormProtection id="hall-reservation-request" />
-                    <button
-                      type="submit"
-                      className="w-full rounded-xl px-3 py-2 text-left text-red-700 hover:bg-red-50"
-                    >
-                      Sign Out
-                    </button>
-                  </form>
-                </>
-              )}
-            </div>
-          </details>
-
-          <nav className="hidden flex-wrap items-center justify-end gap-2 text-sm font-bold md:flex sm:gap-3">
-            <Link
-              href="/davening-times"
-              className="rounded-full bg-[#1d2940] px-4 py-2.5 text-white transition hover:bg-[#10192b] sm:px-5"
-            >
-              Davening Times
-            </Link>
-
-            <Link
-              href="/membership"
-              className="rounded-full border border-[#cbbd9d] bg-white px-4 py-2.5 transition hover:bg-[#f2eadc] sm:px-5"
-            >
-              Membership
-            </Link>
-
-            <Link
-              href="/donate"
-              className="rounded-full border border-[#cbbd9d] bg-white px-4 py-2.5 transition hover:bg-[#f2eadc] sm:px-5"
-            >
-              Donate
-            </Link>
-
-            <Link
-              href="/kiddush"
-              className="rounded-full border border-[#cbbd9d] bg-white px-4 py-2.5 transition hover:bg-[#f2eadc] sm:px-5"
-            >
-              Sponsor Kiddush
-            </Link>
-
-            {!isLoggedIn ? (
-              <>
-                <Link
-                  href="/login"
-                  className="rounded-full border border-[#cbbd9d] bg-white px-4 py-2.5 transition hover:bg-[#f2eadc] sm:px-5"
-                >
-                  Log In
-                </Link>
-
-                <Link
-                  href="/membership"
-                  className="rounded-full bg-[#8b6b2e] px-4 py-2.5 text-white transition hover:bg-[#745822] sm:px-5"
-                >
-                  Create Account
-                </Link>
-              </>
-            ) : (
-              <>
-                {memberAccountLinked && !isAdmin && (
-                  <Link
-                    href="/member/dashboard"
-                    className="rounded-full border border-[#cbbd9d] bg-white px-4 py-2.5 transition hover:bg-[#f2eadc] sm:px-5"
-                  >
-                    Member Dashboard
-                  </Link>
-                )}
-
-                {isAdmin && (
-                  <>
-                    <Link
-                      href="/admin"
-                      className="rounded-full border border-[#cbbd9d] bg-white px-4 py-2.5 transition hover:bg-[#f2eadc] sm:px-5"
-                    >
-                      Admin Dashboard
-                    </Link>
-
-                    <Link
-                      href="/admin/accounting"
-                      className="rounded-full border border-[#cbbd9d] bg-white px-4 py-2.5 transition hover:bg-[#f2eadc] sm:px-5"
-                    >
-                      Accounting
-                    </Link>
-                  </>
-                )}
-
-                <form action={signOut}>
-                  <button
-                    type="submit"
-                    className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-red-700 transition hover:bg-red-50 sm:px-5"
-                  >
-                    Sign Out
-                  </button>
-                </form>
-              </>
-            )}
-          </nav>
-          </div>
-        </header>
-
         <section className="grid grid-cols-1 gap-8 py-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:py-10">
           {/* WELCOME */}
           <div className="rounded-[2rem] border border-[#e3d9c7] bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)] sm:p-8 md:p-10">
@@ -428,9 +253,9 @@ export default async function Home({ searchParams }: HomePageProps) {
               Welcome
             </p>
 
-            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl">
               Welcome to Khal Bnei Aliya
-            </h2>
+            </h1>
 
             <p className="mt-6 text-base leading-8 text-slate-600 sm:text-lg">
               A welcoming kehilla dedicated to
@@ -769,13 +594,13 @@ export default async function Home({ searchParams }: HomePageProps) {
 
                 <div className="rounded-b-xl border-t border-[#e3d9c7] bg-white p-4">
                   {query?.hallSubmitted === "1" ? (
-                    <p className="rounded-xl bg-green-50 p-3 text-sm font-bold text-green-800">
+                    <p role="status" className="rounded-xl bg-green-50 p-3 text-sm font-bold text-green-800">
                       Request sent. We will get back to you.
                     </p>
                   ) : null}
 
                   {query?.hallError ? (
-                    <p className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-800">
+                    <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-800">
                       {query.hallError}
                     </p>
                   ) : null}
@@ -784,45 +609,30 @@ export default async function Home({ searchParams }: HomePageProps) {
                     action={submitHallReservationRequest}
                     className="mt-4 grid gap-3"
                   >
-                    <input
-                      name="full_name"
-                      required
-                      placeholder="Name"
-                      className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900"
-                    />
+                    <PublicFormProtection id="hall-reservation-request" />
+                    <label htmlFor="hall-full_name" className="grid gap-2 text-sm font-bold text-slate-700">
+                      <span>Name</span>
+                      <input id="hall-full_name" name="full_name" autoComplete="name" required className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900" />
+                    </label>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <input
-                        name="email"
-                        type="email"
-                        required
-                        placeholder="Email"
-                        className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900"
-                      />
-                      <input
-                        name="phone"
-                        type="tel"
-                        placeholder="Phone"
-                        className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900"
-                      />
+                      <label htmlFor="hall-email" className="grid gap-2 text-sm font-bold text-slate-700">
+                        <span>Email</span>
+                        <input id="hall-email" name="email" type="email" autoComplete="email" required className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900" />
+                      </label>
+                      <label htmlFor="hall-phone" className="grid gap-2 text-sm font-bold text-slate-700">
+                        <span>Phone (optional)</span>
+                        <input id="hall-phone" name="phone" type="tel" autoComplete="tel" className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900" />
+                      </label>
                     </div>
-                    <input
-                      name="dates_needed"
-                      required
-                      placeholder="Date(s) needed"
-                      className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900"
-                    />
-                    <textarea
-                      name="details"
-                      rows={3}
-                      placeholder="Details"
-                      className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900"
-                    />
-                    <button
-                      type="submit"
-                      className="rounded-full bg-[#8b6b2e] px-5 py-3 text-sm font-black text-white transition hover:bg-[#745822]"
-                    >
-                      Submit Request
-                    </button>
+                    <label htmlFor="hall-dates_needed" className="grid gap-2 text-sm font-bold text-slate-700">
+                      <span>Date(s) needed</span>
+                      <input id="hall-dates_needed" name="dates_needed" required placeholder="For example, September 20, evening" className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900" />
+                    </label>
+                    <label htmlFor="hall-details" className="grid gap-2 text-sm font-bold text-slate-700">
+                      <span>Details (optional)</span>
+                      <textarea id="hall-details" name="details" rows={3} className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-sm text-slate-900" />
+                    </label>
+                    <HallSubmitButton />
                   </form>
                 </div>
               </details>

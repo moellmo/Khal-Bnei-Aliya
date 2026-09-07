@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import {
   type YamimNoraimPricingSettings,
@@ -54,13 +53,6 @@ export default async function YamimNoraimPage({ searchParams }: PageProps) {
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-slate-900">
       <section className="mx-auto max-w-5xl px-5 py-8 sm:px-6">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-[#8b6b2e] hover:underline"
-        >
-          ← Back Home
-        </Link>
-
         <div className="mt-8 grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
           <div className="rounded-[2rem] bg-[#1d2940] p-7 text-white shadow-sm sm:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#d9bf7a]">

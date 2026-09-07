@@ -117,13 +117,6 @@ export default async function KiddushPage({ searchParams }: PageProps) {
       <section className="mx-auto max-w-5xl px-5 py-8 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/"
-            className="text-sm font-semibold text-[#8b6b2e] hover:underline"
-          >
-            ← Back Home
-          </Link>
-
-          <Link
             href="/donate"
             className="text-sm font-semibold text-[#8b6b2e] hover:underline"
           >

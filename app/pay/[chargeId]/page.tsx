@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { submitPublicZellePaymentClaim } from "./actions";
@@ -113,10 +112,6 @@ export default async function PublicPaymentPage({
   return (
     <main className="min-h-screen bg-[#f7f3ea] px-5 py-8 text-slate-900">
       <section className="mx-auto max-w-3xl">
-        <Link href="/" className="text-sm font-semibold text-[#8b6b2e]">
-          ← Back Home
-        </Link>
-
         <div className="mt-8 overflow-hidden rounded-[2rem] bg-white shadow-sm">
           <div className="bg-[#1d2940] p-7 text-white sm:p-9">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d9bf7a]">

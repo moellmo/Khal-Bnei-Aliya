@@ -16,13 +16,6 @@ export default async function LoginPage({
   return (
     <main className="min-h-screen bg-[#f7f3ea] px-5 py-10 text-slate-900">
       <div className="mx-auto max-w-md">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-[#8b6b2e] hover:underline"
-        >
-          ← Back Home
-        </Link>
-
         <div className="mt-8 rounded-[2rem] bg-white p-7 shadow-sm sm:p-9">
           <div className="mb-7">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#8b6b2e]">

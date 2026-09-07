@@ -225,7 +225,6 @@ portal_role
 
   const typedMember = member as Member;
 
-  const isAdmin = typedMember.portal_role === "admin";
 
   const { data: chargeData, error: chargeError } = await supabaseAdmin
     .from("member_charges")
@@ -335,74 +334,18 @@ const latestFailedAttempt =
   return (
     <main className="min-h-screen bg-[#f7f3ea] px-5 py-8 text-slate-900">
       <div className="mx-auto max-w-6xl">
-<header className="rounded-[2rem] bg-white p-6 shadow-sm sm:p-8">
-  <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-    <div>
-      <Link
-        href="/"
-        className="text-sm font-bold text-[#8b6b2e] hover:underline"
-      >
-        ← Back to Main Site
-      </Link>
-
-      <p className="mt-5 text-sm font-bold uppercase tracking-[0.18em] text-[#8b6b2e]">
-        Khal Bnei Aliya
-      </p>
-
-      <h1 className="mt-2 text-3xl font-bold">
-        Welcome, {typedMember.first_name}
-      </h1>
-
-      <p className="mt-2 text-slate-600">
-        View your membership dues, charges, payments, and receipts.
-      </p>
-    </div>
-
-    <div className="flex flex-wrap items-center gap-3">
-      <Link
-        href="/"
-        className="rounded-full border border-[#cbbd9d] bg-white px-5 py-2.5 text-sm font-bold transition hover:bg-[#f2eadc]"
-      >
-        Main Site
-      </Link>
-
-      <Link
-  href="/member/mishaberach"
-  className="rounded-full border border-[#cbbd9d] bg-white px-5 py-2.5 text-sm font-bold transition hover:bg-[#f2eadc]"
->
-  Manage Mishaberach Card
-</Link>
-
-      {isAdmin ? (
-        <>
-          <Link
-            href="/admin"
-            className="rounded-full bg-[#1d2940] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#10192b]"
-          >
-            Admin Dashboard
-          </Link>
-
-          <Link
-            href="/admin/accounting"
-            className="rounded-full border border-[#cbbd9d] bg-white px-5 py-2.5 text-sm font-bold transition hover:bg-[#f2eadc]"
-          >
-            Accounting Dashboard
-          </Link>
-        </>
-      ) : null}
-      
-
-      <form action={signOut}>
-        <button
-          type="submit"
-          className="rounded-full border border-red-200 bg-white px-5 py-2.5 text-sm font-bold text-red-700 transition hover:bg-red-50"
-        >
-          Sign Out
-        </button>
-      </form>
-    </div>
-  </div>
-</header>
+        <header className="rounded-[2rem] bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#8b6b2e]">Member Account</p>
+              <h1 className="mt-2 text-3xl font-bold">Welcome, {typedMember.first_name}</h1>
+              <p className="mt-2 text-slate-600">View your membership dues, charges, payments, and receipts.</p>
+            </div>
+            <Link href="/member/mishaberach" className="rounded-full border border-[#cbbd9d] bg-white px-5 py-3 text-sm font-bold transition hover:bg-[#f2eadc]">
+              Manage Mishaberach Card
+            </Link>
+          </div>
+        </header>
 {query?.zelleSubmitted === "1" ? (
   <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800">
     Your Zelle payment was submitted for review. It will show as paid after

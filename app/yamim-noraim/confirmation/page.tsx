@@ -47,7 +47,6 @@ export default async function YamimNoraimConfirmationPage({ searchParams }: Page
   return (
     <main className="min-h-screen bg-[#f7f3ea] px-5 py-8 text-slate-900 sm:px-6">
       <section className="mx-auto max-w-2xl">
-        <Link href="/" className="text-sm font-semibold text-[#8b6b2e]">← Back Home</Link>
         <div className="mt-8 rounded-[2rem] border border-[#e3d9c7] bg-white p-7 shadow-sm sm:p-10">
           {!row ? (
             <><h1 className="text-3xl font-black">Reservation not found</h1><p className="mt-3 text-slate-600">Please submit the Yamim Noraim reservation form again.</p><Link href="/yamim-noraim" className="mt-6 inline-block rounded-full bg-[#1d2940] px-6 py-3 font-bold text-white">Back to reservations</Link></>
