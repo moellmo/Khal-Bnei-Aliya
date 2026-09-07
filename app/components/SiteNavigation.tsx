@@ -55,7 +55,7 @@ export default function SiteNavigation({ account }: { account: Account }) {
     }}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-10">
         <Link href="/" onClick={closeMenus} aria-label="Khal Bnei Aliya home" className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-[#8b6b2e]">
-          <Image src="/kba-logo.png" alt="" width={64} height={64} className="h-12 w-12 rounded-lg bg-white object-contain p-1.5 sm:h-14 sm:w-14" />
+          <Image src="/kba-logo.png" alt="" width={688} height={504} sizes="(min-width: 1024px) 112px, (min-width: 640px) 56px, 48px" className="h-12 w-12 shrink-0 rounded-lg bg-white object-contain p-1.5 sm:h-14 sm:w-14 lg:h-20 lg:w-28" />
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b6b2e] sm:text-xs">Khal Bnei Aliya</p>
             <p lang="he" dir="rtl" className="mt-1 whitespace-nowrap text-xl font-black text-[#1d2940]">קהל בני עליה</p>
