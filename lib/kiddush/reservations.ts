@@ -15,10 +15,6 @@ type KiddushReservation = {
   payment_reference: string | null;
 };
 
-type KiddushSettings = {
-  notification_email: string;
-};
-
 type KiddushReservationItem = {
   name: string;
   quantity: number;
@@ -106,22 +102,7 @@ export async function markKiddushReservationPaidAndNotify({
     return;
   }
 
-  const { data: settings, error: settingsError } = await supabaseAdmin
-    .from("kiddush_settings")
-    .select("notification_email")
-    .eq("id", "default")
-    .maybeSingle();
-
-  if (settingsError || !settings?.notification_email) {
-    console.error("KIDDUSH_PAYMENT_NOTIFICATION_SETTINGS_ERROR", {
-      reservationId,
-      error: settingsError?.message || "Missing notification email.",
-    });
-    return;
-  }
-
   const row = reservation as KiddushReservation;
-  const config = settings as KiddushSettings;
 
   await sendKiddushReservationNotification({
     reservationId: row.id,
@@ -135,6 +116,5 @@ export async function markKiddushReservationPaidAndNotify({
     totalAmount: Number(row.total_amount || 0),
     paymentStatus: "paid",
     paymentReference: reference,
-    notifyEmail: config.notification_email,
   });
 }

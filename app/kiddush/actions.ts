@@ -135,7 +135,7 @@ export async function submitKiddushReservation(formData: FormData) {
   const { data: settings, error: settingsError } = await supabaseAdmin
     .from("kiddush_settings")
     .select(
-      "enabled, notification_email, zelle_email, base_fee_amount, minimum_total_amount"
+      "enabled, zelle_email, base_fee_amount, minimum_total_amount"
     )
     .eq("id", "default")
     .maybeSingle();
@@ -249,7 +249,6 @@ export async function submitKiddushReservation(formData: FormData) {
   }
 
   const savedReservation = reservation;
-  const notificationEmail = String(settings.notification_email || "").trim();
 
   if (paymentMethod === "card" && totalAmount > 0) {
     await sendKiddushReservationNotification({
@@ -264,7 +263,6 @@ export async function submitKiddushReservation(formData: FormData) {
       totalAmount,
       paymentStatus,
       paymentReference: null,
-      notifyEmail: notificationEmail,
     });
 
     const note = [
@@ -374,7 +372,6 @@ export async function submitKiddushReservation(formData: FormData) {
     totalAmount,
     paymentStatus,
     paymentReference: chargeId,
-    notifyEmail: notificationEmail,
   });
 
   revalidatePath("/");

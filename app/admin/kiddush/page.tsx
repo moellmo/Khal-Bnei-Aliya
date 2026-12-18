@@ -1,3 +1,4 @@
+import { notificationRecipients } from "@/lib/notificationRecipients";
 import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { formatKiddushShabbosLong } from "@/lib/kiddush/shabbos";
@@ -26,7 +27,6 @@ type PageProps = {
 
 type Settings = {
   enabled: boolean;
-  notification_email: string;
   zelle_email: string;
   weeks_to_show: number;
   base_fee_amount: number;
@@ -186,7 +186,7 @@ async function getPageData(showAll: boolean) {
     supabaseAdmin
       .from("kiddush_settings")
       .select(
-        "enabled, notification_email, zelle_email, weeks_to_show, base_fee_amount, minimum_total_amount, headline, message"
+        "enabled, zelle_email, weeks_to_show, base_fee_amount, minimum_total_amount, headline, message"
       )
       .eq("id", "default")
       .maybeSingle(),
@@ -417,15 +417,10 @@ export default async function AdminKiddushPage({ searchParams }: PageProps) {
             </label>
 
             <div className="mt-5 grid gap-4">
-              <label className="space-y-2 text-sm font-bold text-slate-700">
-                Notification Email
-                <input
-                  name="notification_email"
-                  type="email"
-                  defaultValue={settings?.notification_email || "ybcuzz@gmail.com"}
-                  className="w-full rounded-xl border border-[#d8cdb7] px-3 py-3"
-                />
-              </label>
+              <div className="space-y-2 text-sm text-slate-700">
+                <p className="font-bold">Reservation notifications</p>
+                {notificationRecipients("kiddush").map(email => <p key={email}>{email}</p>)}
+              </div>
 
               <label className="space-y-2 text-sm font-bold text-slate-700">
                 Zelle Email

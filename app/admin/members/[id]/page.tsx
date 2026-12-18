@@ -723,6 +723,7 @@ export default async function MemberDetailPage({
                     defaultValue={member.membership_type || "Family"}
                     className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3"
                   >
+                    <option value="Full">Full</option>
                     <option value="Family">Family</option>
                     <option value="Single">Single</option>
                     <option value="Associate">Associate</option>

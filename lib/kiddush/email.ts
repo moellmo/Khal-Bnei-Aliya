@@ -1,3 +1,5 @@
+import { getEmailSender } from "../emailSender";
+import { notificationRecipients } from "../notificationRecipients";
 import { Resend } from "resend";
 import { formatKiddushShabbosLong } from "./shabbos";
 
@@ -18,7 +20,6 @@ type KiddushReservationEmailOptions = {
   totalAmount: number;
   paymentStatus: string;
   paymentReference?: string | null;
-  notifyEmail: string;
 };
 
 type HallRequestEmailOptions = {
@@ -98,14 +99,12 @@ function itemsHtml(items: KiddushReservationEmailOptions["items"]) {
 export async function sendKiddushReservationNotification(
   options: KiddushReservationEmailOptions
 ) {
-  const { apiKey, fromEmail } = getEmailConfig();
+  const apiKey = process.env.RESEND_API_KEY;
 
-  if (!apiKey || !fromEmail || !options.notifyEmail) {
+  if (!apiKey) {
     console.warn("KIDDUSH_NOTIFICATION_EMAIL_NOT_CONFIGURED", {
       reservationId: options.reservationId,
       hasApiKey: Boolean(apiKey),
-      hasFromEmail: Boolean(fromEmail),
-      notifyEmail: options.notifyEmail,
     });
     return;
   }
@@ -147,8 +146,8 @@ export async function sendKiddushReservationNotification(
   `;
 
   const { error } = await resend.emails.send({
-    from: fromEmail,
-    to: [options.notifyEmail],
+    from: getEmailSender(),
+    to: notificationRecipients("kiddush"),
     subject,
     html,
   });

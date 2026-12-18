@@ -10,6 +10,7 @@ type Application = {
   email: string;
   phone: string | null;
   membership_type: string | null;
+  requested_dues_amount: number | null;
   status: string;
   created_at: string;
 };
@@ -33,6 +34,7 @@ export default async function MembershipApplicationsPage() {
         email,
         phone,
         membership_type,
+        requested_dues_amount,
         status,
         created_at
       `
@@ -92,6 +94,7 @@ export default async function MembershipApplicationsPage() {
 
                     <p className="mt-1 text-sm text-slate-500">
                       {application.membership_type || "Membership type not selected"}
+                      {application.requested_dues_amount != null && ` · $${application.requested_dues_amount}/month`}
                       {" · "}
                       Submitted {formatDate(application.created_at)}
                     </p>

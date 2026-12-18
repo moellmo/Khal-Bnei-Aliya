@@ -1,5 +1,9 @@
 "use server";
 
+import { membershipPlans } from "@/lib/members/plans";
+import { notificationRecipients } from "@/lib/notificationRecipients";
+import { getEmailSender } from "@/lib/emailSender";
+import { getSiteOrigin } from "@/lib/siteUrl";
 import { redirect } from "next/navigation";
 import { Resend } from "resend";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
@@ -16,18 +20,6 @@ type FamilyMemberInput = {
 
 function getString(formData: FormData, key: string) {
   return String(formData.get(key) || "").trim();
-}
-
-function getOptionalNumber(formData: FormData, key: string) {
-  const rawValue = getString(formData, key);
-
-  if (!rawValue) {
-    return null;
-  }
-
-  const value = Number(rawValue);
-
-  return Number.isFinite(value) ? value : null;
 }
 
 function parseFamilyMembers(value: string): FamilyMemberInput[] {
@@ -108,13 +100,11 @@ export async function submitMembershipApplication(
     getString(formData, "spouse_tribe_status") ||
     "Yisroel";
 
-  const membershipType =
-    getString(formData, "membership_type") || "Family";
-
-  const requestedDuesAmount = getOptionalNumber(
-    formData,
-    "requested_dues_amount"
-  );
+  const plan = membershipPlans.find(({ type }) => type === getString(formData, "membership_type"));
+  if (!plan) {
+    redirect("/membership?error=Please%20select%20Full%20or%20Associate%20membership.");
+  }
+  const { type: membershipType, monthlyDues } = plan;
 
   const notes = getString(formData, "notes");
 
@@ -193,7 +183,7 @@ export async function submitMembershipApplication(
         spouse_phone: spousePhone || null,
 
         membership_type: membershipType,
-        requested_dues_amount: requestedDuesAmount,
+        requested_dues_amount: monthlyDues,
 
         notes: notes || null,
         family_members: familyMembers,
@@ -218,17 +208,9 @@ export async function submitMembershipApplication(
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;
-  const adminEmail = process.env.MEMBERSHIP_ADMIN_EMAIL;
+  const siteUrl = getSiteOrigin();
 
-  const fromEmail =
-    process.env.MEMBERSHIP_FROM_EMAIL ||
-    "Khal Bnei Aliya <onboarding@resend.dev>";
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3000";
-
-  if (resendApiKey && adminEmail) {
+  if (resendApiKey) {
     try {
       const resend = new Resend(resendApiKey);
 
@@ -244,8 +226,8 @@ export async function submitMembershipApplication(
 
       const { error: emailError } =
         await resend.emails.send({
-          from: fromEmail,
-          to: [adminEmail],
+          from: getEmailSender(),
+          to: notificationRecipients("membership"),
           subject:
             `New membership application: ${firstName} ${lastName}`,
           html: `
@@ -262,7 +244,7 @@ export async function submitMembershipApplication(
               <p>
                 <strong>Email:</strong> ${safeEmail}<br />
                 <strong>Phone:</strong> ${safePhone}<br />
-                <strong>Membership type:</strong> ${safeMembershipType}
+                <strong>Membership type:</strong> ${safeMembershipType} · $${monthlyDues} per month
               </p>
 
               <p style="margin-top: 24px;">

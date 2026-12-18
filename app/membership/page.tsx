@@ -1,3 +1,4 @@
+import { membershipPlans } from "@/lib/members/plans";
 import Link from "next/link";
 import { submitMembershipApplication } from "./actions";
 import PublicFormProtection from "@/app/components/PublicFormProtection";
@@ -91,6 +92,22 @@ export default async function MembershipPage({
           action={submitMembershipApplication}
           className="mt-8 space-y-8"
         >
+          <fieldset className="min-w-0 rounded-[2rem] border border-[#e3d9c7] bg-white p-6 shadow-sm sm:p-8">
+            <legend className="float-left w-full text-2xl font-bold">Choose your membership</legend>
+            <p className="clear-both pt-2 text-slate-600">Select one of the two fixed monthly rates.</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {membershipPlans.map(({ type, monthlyDues }) => (
+                <label key={type} className="flex cursor-pointer items-center gap-4 rounded-2xl border border-[#d8cdb7] p-5 hover:bg-[#fbf8f2] has-checked:border-[#8b6b2e] has-checked:bg-[#fbf8f2] has-checked:ring-1 has-checked:ring-[#8b6b2e]">
+                  <input type="radio" name="membership_type" value={type} required className="size-5 shrink-0 accent-[#1d2940]" />
+                  <span>
+                    <span className="block font-semibold">{type} Membership</span>
+                    <span className="text-xl font-bold text-[#1d2940]">${monthlyDues}</span> per month
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <section className="rounded-[2rem] border border-[#e3d9c7] bg-white p-6 shadow-sm sm:p-8">
             <h2 className="text-2xl font-bold">
               Primary Applicant
@@ -251,42 +268,8 @@ export default async function MembershipPage({
 
           <section className="rounded-[2rem] border border-[#e3d9c7] bg-white p-6 shadow-sm sm:p-8">
             <h2 className="text-2xl font-bold">
-              Membership and Family
+              Family Members
             </h2>
-
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <label className="space-y-2">
-                <span className="font-semibold">
-                  Membership Type
-                </span>
-
-                <select
-                  name="membership_type"
-                  defaultValue="Family"
-                  className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3"
-                >
-                  <option value="Family">Family</option>
-                  <option value="Single">Single</option>
-                  <option value="Associate">Associate</option>
-                  <option value="Other">Other</option>
-                </select>
-              </label>
-
-              <label className="space-y-2">
-                <span className="font-semibold">
-                  Requested Dues Amount
-                </span>
-
-                <input
-                  name="requested_dues_amount"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  className="w-full rounded-xl border border-[#d8cdb7] px-4 py-3"
-                  placeholder="Optional"
-                />
-              </label>
-            </div>
 
             <label className="mt-5 block space-y-2">
               <span className="font-semibold">
@@ -330,7 +313,7 @@ export default async function MembershipPage({
               />
 
               <span className="text-sm leading-6 text-slate-700">
-                I confirm that the information provided is accurate and
+                I confirm that the information provided is accurate, agree to the monthly dues for my selected membership, and
                 understand that membership is subject to review and approval
                 by Khal Bnei Aliya.
               </span>

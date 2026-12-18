@@ -96,8 +96,6 @@ function refresh() {
 export async function updateKiddushSettings(formData: FormData) {
   await requireAdmin();
 
-  const notificationEmail =
-    getString(formData, "notification_email") || "ybcuzz@gmail.com";
   const zelleEmail =
     getString(formData, "zelle_email") || "khalbneialiyah@gmail.com";
 
@@ -106,7 +104,6 @@ export async function updateKiddushSettings(formData: FormData) {
     .upsert({
       id: "default",
       enabled: formData.get("enabled") === "on",
-      notification_email: notificationEmail,
       zelle_email: zelleEmail,
       weeks_to_show: Math.min(
         104,

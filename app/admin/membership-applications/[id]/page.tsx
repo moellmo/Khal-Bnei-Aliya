@@ -450,7 +450,7 @@ export default async function MembershipApplicationDetailPage({
                 />
 
                 <InfoItem
-                  label="Requested Dues"
+                  label="Monthly Dues"
                   value={formatMoney(
                     application.requested_dues_amount
                   )}
