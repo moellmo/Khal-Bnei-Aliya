@@ -140,9 +140,9 @@ export default async function KiddushPage({ searchParams }: PageProps) {
               {settings?.headline || "Kiddush Reservations"}
             </h1>
 
-            <p className="mt-4 text-base leading-7 text-slate-200">
+            <p className="mt-4 whitespace-pre-line text-base leading-7 text-slate-200">
               {settings?.message ||
-                "Reserve an upcoming Shabbos Kiddush, choose standard items, add your sponsorship text, and complete payment by card or Zelle."}
+                "Reserve a Shabbos Kiddush, choose any optional extras, and pay by card or Zelle."}
             </p>
 
             <div className="mt-6 rounded-2xl bg-white/10 p-5">

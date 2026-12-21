@@ -71,15 +71,21 @@ export default function KiddushReservationForm({
   return (
     <form action={submitKiddushReservation} className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-2 text-sm font-bold text-slate-700">
-          Your Name
+        <div className="space-y-2 text-sm font-bold text-slate-700">
+          <label htmlFor="sponsor-name">Sponsor Name for the Weekly Zmanim</label>
           <input
+            id="sponsor-name"
             name="sponsor_name"
+            aria-describedby="sponsor-name-help"
             required
             className="w-full rounded-xl border border-[#d8cdb7] bg-white px-4 py-3 text-slate-900"
-            placeholder="Moshe Cohen"
+            placeholder="The Cohen Family"
           />
-        </label>
+          <span id="sponsor-name-help" className="block font-normal leading-5 text-slate-600">
+            Enter the name exactly as you want it to appear in the sponsorship
+            line of the weekly Zmanim.
+          </span>
+        </div>
 
         <label className="space-y-2 text-sm font-bold text-slate-700">
           Email
@@ -139,11 +145,12 @@ export default function KiddushReservationForm({
         <div className="border-b border-[#e3d9c7] pb-4">
           <div>
             <h2 className="text-xl font-black text-slate-900">
-              Kiddush Items
+              Additional Items
             </h2>
             <p className="mt-1 text-sm leading-6 text-slate-600">
-              Choose the standard items and quantities. Special requests are
-              reviewed separately.
+              Enter the quantities you’d like to add beyond what’s included
+              in your sponsorship. Leave quantities at zero for no extras.
+              We review special requests separately.
             </p>
           </div>
         </div>
